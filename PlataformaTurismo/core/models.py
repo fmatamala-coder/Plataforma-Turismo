@@ -1,7 +1,9 @@
 from decimal import Decimal
 
+from django.conf import settings
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
+from django.db.models import Q, Sum
 
 
 class Categoria(models.Model):
@@ -52,3 +54,42 @@ class Experiencia(models.Model):
 
     def __str__(self):
         return self.nombre
+
+    @property
+    def cupos_disponibles(self):
+        reservados = self.reservas.filter(estado=Reserva.Estado.ACTIVA).aggregate(
+            total=Sum("cantidad_participantes")
+        )["total"] or 0
+        return max(0, self.capacidad_maxima - reservados)
+
+
+class Reserva(models.Model):
+    class Estado(models.TextChoices):
+        ACTIVA = "activa", "Activa"
+        CANCELADA = "cancelada", "Cancelada"
+
+    usuario = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="reservas"
+    )
+    experiencia = models.ForeignKey(
+        Experiencia, on_delete=models.CASCADE, related_name="reservas"
+    )
+    cantidad_participantes = models.PositiveIntegerField(validators=[MinValueValidator(1)])
+    costo_total = models.PositiveIntegerField()
+    estado = models.CharField(max_length=10, choices=Estado.choices, default=Estado.ACTIVA)
+    fecha_reserva = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-fecha_reserva"]
+        verbose_name = "reserva"
+        verbose_name_plural = "reservas"
+        constraints = [
+            models.UniqueConstraint(
+                fields=["usuario", "experiencia"],
+                condition=Q(estado="activa"),
+                name="una_reserva_activa_por_usuario",
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.usuario} - {self.experiencia}"

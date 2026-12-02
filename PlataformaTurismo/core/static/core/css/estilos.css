@@ -35,7 +35,7 @@ a { color: #075a9e; }
 main { padding: 28px 0; }
 h1 { margin-bottom: 8px; }
 
-.filtros, .tarjeta, .sin-resultados, .detalle, .acceso {
+.filtros, .tarjeta, .sin-resultados, .detalle, .acceso, .reserva {
     background: white;
     border: 1px solid #ddd;
     border-radius: 8px;
@@ -101,5 +101,14 @@ h1 { margin-bottom: 8px; }
 .acceso input { width: 100%; padding: 9px; border: 1px solid #aaa; border-radius: 4px; font: inherit; }
 .acceso button { margin-top: 20px; padding: 9px 12px; border: 1px solid #075a9e; border-radius: 4px; background: #075a9e; color: white; font: inherit; cursor: pointer; }
 .error-acceso { color: #a32020; }
+
+.reserva-formulario { margin-top: 24px; }
+.reserva-formulario label { display: block; margin-bottom: 6px; font-weight: bold; }
+.reserva-formulario input { width: 100px; padding: 9px; border: 1px solid #aaa; border-radius: 4px; font: inherit; }
+.reserva-formulario button, .reserva button { padding: 9px 12px; border: 1px solid #075a9e; border-radius: 4px; background: #075a9e; color: white; font: inherit; cursor: pointer; }
+.lista-reservas { display: grid; gap: 16px; max-width: 800px; }
+.reserva { padding: 20px; }
+.reserva h2 { margin-top: 0; }
+.reserva p { margin: 8px 0; }
 
 :focus-visible { outline: 3px solid #075a9e; outline-offset: 2px; }
