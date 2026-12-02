@@ -1,5 +1,45 @@
+from django.db.models import Q
 from django.shortcuts import render
+from django.utils import timezone
+from django.utils.dateparse import parse_date
 
-# Create your views here.
+from .models import Categoria, Experiencia
+
+
 def home(request):
-    return render(request, 'core/home.html')
+    busqueda = request.GET.get("buscar", "").strip()
+    categoria = request.GET.get("categoria", "").strip()
+    ubicacion = request.GET.get("ubicacion", "").strip()
+    fecha = request.GET.get("fecha", "").strip()
+
+    experiencias = Experiencia.objects.filter(publicada=True).prefetch_related(
+        "categorias"
+    )
+
+    if busqueda:
+        experiencias = experiencias.filter(
+            Q(nombre__icontains=busqueda)
+            | Q(descripcion__icontains=busqueda)
+            | Q(ubicacion__icontains=busqueda)
+        )
+    if categoria:
+        experiencias = experiencias.filter(categorias__nombre=categoria)
+    if ubicacion:
+        experiencias = experiencias.filter(ubicacion__icontains=ubicacion)
+    if fecha:
+        dia = parse_date(fecha)
+        experiencias = experiencias.filter(fecha__date=dia) if dia else experiencias.none()
+
+    return render(
+        request,
+        "core/home.html",
+        {
+            "experiencias": experiencias,
+            "categorias": Categoria.objects.all(),
+            "ahora": timezone.now(),
+            "busqueda": busqueda,
+            "categoria_elegida": categoria,
+            "ubicacion_elegida": ubicacion,
+            "fecha_elegida": fecha,
+        },
+    )

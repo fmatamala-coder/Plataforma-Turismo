@@ -1,11 +1,83 @@
+{% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home</title>
+    <title>Experiencias turísticas</title>
+    <link rel="stylesheet" href="{% static 'core/css/estilos.css' %}">
 </head>
 <body>
-    <a href="{% url 'admin:index' %}">Administración</a>
+    <header class="encabezado">
+        <div class="contenedor encabezado-contenido">
+            <a href="{% url 'home' %}">Turismo</a>
+            <a href="{% url 'admin:index' %}">Administración</a>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <h1>Experiencias turísticas</h1>
+        <p>Explora las actividades disponibles.</p>
+
+        <form method="get" class="filtros" aria-label="Buscar y filtrar experiencias">
+            <div class="campo">
+                <label for="buscar">Buscar</label>
+                <input id="buscar" name="buscar" type="search" value="{{ busqueda }}" placeholder="Nombre o descripción">
+            </div>
+            <div class="campo">
+                <label for="categoria">Categoría</label>
+                <select id="categoria" name="categoria">
+                    <option value="">Todas</option>
+                    {% for categoria in categorias %}
+                        <option value="{{ categoria.nombre }}" {% if categoria.nombre == categoria_elegida %}selected{% endif %}>{{ categoria.nombre }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="campo">
+                <label for="ubicacion">Ubicación</label>
+                <input id="ubicacion" name="ubicacion" type="text" value="{{ ubicacion_elegida }}" placeholder="Ciudad o lugar">
+            </div>
+            <div class="campo">
+                <label for="fecha">Fecha</label>
+                <input id="fecha" name="fecha" type="date" value="{{ fecha_elegida }}">
+            </div>
+            <div class="acciones">
+                <button type="submit">Filtrar</button>
+                <a href="{% url 'home' %}">Limpiar</a>
+            </div>
+        </form>
+
+        {% if experiencias %}
+            <div class="catalogo">
+                {% for experiencia in experiencias %}
+                    <article class="tarjeta">
+                        <img src="{{ experiencia.imagen }}" alt="Imagen de {{ experiencia.nombre }}">
+                        <div class="tarjeta-contenido">
+                            {% if experiencia.fecha >= ahora %}
+                                <span class="etiqueta proxima">Próxima</span>
+                            {% else %}
+                                <span class="etiqueta finalizada">Finalizada</span>
+                            {% endif %}
+                            <h2>{{ experiencia.nombre }}</h2>
+                            <p>{{ experiencia.descripcion|truncatewords:25 }}</p>
+                            <p><strong>Categorías:</strong>
+                                {% for categoria in experiencia.categorias.all %}
+                                    {{ categoria.nombre }}{% if not forloop.last %}, {% endif %}
+                                {% endfor %}
+                            </p>
+                            <p><strong>Ubicación:</strong> {{ experiencia.ubicacion }}</p>
+                            <p><strong>Fecha:</strong> {{ experiencia.fecha|date:"d/m/Y H:i" }}</p>
+                            <p><strong>Precio por persona:</strong> {{ experiencia.precio_persona }}</p>
+                            {% if experiencia.fecha >= ahora %}
+                                <p><strong>Cupos disponibles:</strong> {{ experiencia.capacidad_maxima }}</p>
+                            {% endif %}
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="sin-resultados">No hay experiencias publicadas con esos filtros.</p>
+        {% endif %}
+    </main>
 </body>
 </html>
