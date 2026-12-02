@@ -67,7 +67,7 @@
                             </p>
                             <p><strong>Ubicación:</strong> {{ experiencia.ubicacion }}</p>
                             <p><strong>Fecha:</strong> {{ experiencia.fecha|date:"d/m/Y H:i" }}</p>
-                            <p><strong>Precio por persona:</strong> {{ experiencia.precio_persona }}</p>
+                            <p><strong>Precio por persona: $</strong>{{ experiencia.precio_persona }}</p>
                             {% if experiencia.fecha >= ahora %}
                                 <p><strong>Cupos disponibles:</strong> {{ experiencia.capacidad_maxima }}</p>
                             {% endif %}
