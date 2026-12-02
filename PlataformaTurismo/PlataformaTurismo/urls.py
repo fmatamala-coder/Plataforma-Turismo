@@ -24,6 +24,9 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("", views.home, name="home"),
     path("experiencias/<int:experiencia_id>/", views.detalle_experiencia, name="detalle_experiencia"),
+    path("experiencias/<int:experiencia_id>/reservar/", views.reservar_experiencia, name="reservar_experiencia"),
+    path("mis-reservas/", views.mis_reservas, name="mis_reservas"),
+    path("reservas/<int:reserva_id>/cancelar/", views.cancelar_reserva, name="cancelar_reserva"),
     path("accounts/login/", auth_views.LoginView.as_view(template_name="core/login.html", next_page="home"), name="login"),
     path("accounts/logout/", auth_views.LogoutView.as_view(next_page="home"), name="logout"),
 ]

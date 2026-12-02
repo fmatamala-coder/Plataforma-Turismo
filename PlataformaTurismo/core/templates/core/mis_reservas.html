@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis reservas | Turismo</title>
+    <link rel="stylesheet" href="{% static 'core/css/estilos.css' %}">
+</head>
+<body>
+    <header class="encabezado">
+        <div class="contenedor encabezado-contenido">
+            <a href="{% url 'home' %}">Turismo</a>
+            <nav class="cuenta" aria-label="Cuenta">
+                <span>Hola, {{ user.username }}</span>
+                <a href="{% url 'mis_reservas' %}">Mis reservas</a>
+                {% if user.is_staff %}<a href="{% url 'admin:index' %}">Administración</a>{% endif %}
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit">Cerrar sesión</button>
+                </form>
+            </nav>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <h1>Mis reservas</h1>
+        {% if reservas %}
+            <div class="lista-reservas">
+                {% for reserva in reservas %}
+                    <article class="reserva">
+                        <h2><a href="{% url 'detalle_experiencia' reserva.experiencia.id %}">{{ reserva.experiencia.nombre }}</a></h2>
+                        <p><strong>Fecha de la experiencia:</strong> {{ reserva.experiencia.fecha|date:"d/m/Y H:i" }}</p>
+                        <p><strong>Participantes:</strong> {{ reserva.cantidad_participantes }}</p>
+                        <p><strong>Costo total: $</strong>{{ reserva.costo_total }}</p>
+                        <p><strong>Estado:</strong> {{ reserva.get_estado_display }}</p>
+                        {% if reserva.estado == 'activa' %}
+                            <form method="post" action="{% url 'cancelar_reserva' reserva.id %}">
+                                {% csrf_token %}
+                                <button type="submit">Cancelar reserva</button>
+                            </form>
+                        {% endif %}
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="sin-resultados">Aún no tienes reservas.</p>
+        {% endif %}
+    </main>
+</body>
+</html>
