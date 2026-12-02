@@ -1,5 +1,5 @@
 from django.db.models import Q
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
 from django.utils import timezone
 from django.utils.dateparse import parse_date
 
@@ -41,5 +41,23 @@ def home(request):
             "categoria_elegida": categoria,
             "ubicacion_elegida": ubicacion,
             "fecha_elegida": fecha,
+        },
+    )
+
+
+def detalle_experiencia(request, experiencia_id):
+    experiencia = get_object_or_404(
+        Experiencia.objects.prefetch_related("categorias"),
+        pk=experiencia_id,
+        publicada=True,
+    )
+    proxima = experiencia.fecha >= timezone.now()
+    return render(
+        request,
+        "core/detalle_experiencia.html",
+        {
+            "experiencia": experiencia,
+            "proxima": proxima,
+            "cupos_disponibles": experiencia.capacidad_maxima if proxima else 0,
         },
     )
