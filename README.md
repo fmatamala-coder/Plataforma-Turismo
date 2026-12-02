@@ -3,6 +3,7 @@
 **Realizado por Rhonny Duarte y Francisca Matamala**
 
 Estudiantes de Ingeniería en Informática
+
 ---
 ## Motivación
 Solución de plataforma web para promocionar experiencias turísticas y gestionar reserva de clientes.
