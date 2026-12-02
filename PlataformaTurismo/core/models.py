@@ -36,11 +36,8 @@ class Experiencia(models.Model):
     duracion_minutos = models.PositiveIntegerField(
         verbose_name="duración (minutos)", validators=[MinValueValidator(1)]
     )
-    precio_persona = models.DecimalField(
-        max_digits=10,
-        decimal_places=2,
+    precio_persona = models.PositiveIntegerField(
         verbose_name="precio por persona",
-        validators=[MinValueValidator(Decimal("0.00"))],
     )
     capacidad_maxima = models.PositiveIntegerField(
         verbose_name="capacidad máxima", validators=[MinValueValidator(1)]
