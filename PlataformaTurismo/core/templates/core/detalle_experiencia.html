@@ -11,7 +11,18 @@
     <header class="encabezado">
         <div class="contenedor encabezado-contenido">
             <a href="{% url 'home' %}">Turismo</a>
-            <a href="{% url 'admin:index' %}">Administración</a>
+            <nav class="cuenta" aria-label="Cuenta">
+                {% if user.is_authenticated %}
+                    <span>Hola, {{ user.username }}</span>
+                    {% if user.is_staff %}<a href="{% url 'admin:index' %}">Administración</a>{% endif %}
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit">Cerrar sesión</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}">Iniciar sesión</a>
+                {% endif %}
+            </nav>
         </div>
     </header>
 
@@ -35,7 +46,7 @@
                 <p><strong>Ubicación:</strong> {{ experiencia.ubicacion }}</p>
                 <p><strong>Fecha:</strong> {{ experiencia.fecha|date:"d/m/Y H:i" }}</p>
                 <p><strong>Duración:</strong> {{ experiencia.duracion_minutos }} minutos</p>
-                <p><strong>Precio por persona:</strong> {{ experiencia.precio_persona }}</p>
+                <p><strong>Precio por persona: $</strong>{{ experiencia.precio_persona }}</p>
                 <p><strong>Cupos disponibles:</strong> {{ cupos_disponibles }}</p>
             </div>
         </article>

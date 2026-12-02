@@ -11,7 +11,18 @@
     <header class="encabezado">
         <div class="contenedor encabezado-contenido">
             <a href="{% url 'home' %}">Turismo</a>
-            <a href="{% url 'admin:index' %}">Administración</a>
+            <nav class="cuenta" aria-label="Cuenta">
+                {% if user.is_authenticated %}
+                    <span>Hola, {{ user.username }}</span>
+                    {% if user.is_staff %}<a href="{% url 'admin:index' %}">Administración</a>{% endif %}
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit">Cerrar sesión</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}">Iniciar sesión</a>
+                {% endif %}
+            </nav>
         </div>
     </header>
 
