@@ -1,6 +1,7 @@
 # Plataforma-Turismo
 
 **Realizado por Rhonny Duarte y Francisca Matamala**
+
 Estudiantes de Ingeniería en Informática
 ---
 ## Motivación
