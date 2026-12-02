@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ experiencia.nombre }} | Turismo</title>
+    <link rel="stylesheet" href="{% static 'core/css/estilos.css' %}">
+</head>
+<body>
+    <header class="encabezado">
+        <div class="contenedor encabezado-contenido">
+            <a href="{% url 'home' %}">Turismo</a>
+            <a href="{% url 'admin:index' %}">Administración</a>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <a class="volver" href="{% url 'home' %}">← Volver al catálogo</a>
+        <article class="detalle">
+            <img src="{{ experiencia.imagen }}" alt="Imagen de {{ experiencia.nombre }}">
+            <div class="detalle-contenido">
+                {% if proxima %}
+                    <span class="etiqueta proxima">Próxima</span>
+                {% else %}
+                    <span class="etiqueta finalizada">Finalizada</span>
+                {% endif %}
+                <h1>{{ experiencia.nombre }}</h1>
+                <p>{{ experiencia.descripcion|linebreaksbr }}</p>
+                <p><strong>Categorías:</strong>
+                    {% for categoria in experiencia.categorias.all %}
+                        {{ categoria.nombre }}{% if not forloop.last %}, {% endif %}
+                    {% endfor %}
+                </p>
+                <p><strong>Ubicación:</strong> {{ experiencia.ubicacion }}</p>
+                <p><strong>Fecha:</strong> {{ experiencia.fecha|date:"d/m/Y H:i" }}</p>
+                <p><strong>Duración:</strong> {{ experiencia.duracion_minutos }} minutos</p>
+                <p><strong>Precio por persona:</strong> {{ experiencia.precio_persona }}</p>
+                <p><strong>Cupos disponibles:</strong> {{ cupos_disponibles }}</p>
+            </div>
+        </article>
+    </main>
+</body>
+</html>

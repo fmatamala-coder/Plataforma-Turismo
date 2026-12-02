@@ -58,7 +58,7 @@
                             {% else %}
                                 <span class="etiqueta finalizada">Finalizada</span>
                             {% endif %}
-                            <h2>{{ experiencia.nombre }}</h2>
+                            <h2><a href="{% url 'detalle_experiencia' experiencia.id %}">{{ experiencia.nombre }}</a></h2>
                             <p>{{ experiencia.descripcion|truncatewords:25 }}</p>
                             <p><strong>Categorías:</strong>
                                 {% for categoria in experiencia.categorias.all %}
@@ -71,6 +71,7 @@
                             {% if experiencia.fecha >= ahora %}
                                 <p><strong>Cupos disponibles:</strong> {{ experiencia.capacidad_maxima }}</p>
                             {% endif %}
+                            <a href="{% url 'detalle_experiencia' experiencia.id %}">Ver detalle</a>
                         </div>
                     </article>
                 {% endfor %}

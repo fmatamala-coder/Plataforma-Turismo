@@ -29,7 +29,7 @@ a { color: #075a9e; }
 main { padding: 28px 0; }
 h1 { margin-bottom: 8px; }
 
-.filtros, .tarjeta, .sin-resultados {
+.filtros, .tarjeta, .sin-resultados, .detalle {
     background: white;
     border: 1px solid #ddd;
     border-radius: 8px;
@@ -81,5 +81,12 @@ h1 { margin-bottom: 8px; }
 .proxima { background: #d7f2df; color: #185c2b; }
 .finalizada { background: #e9ecef; color: #444; }
 .sin-resultados { padding: 16px; }
+
+.volver { display: inline-block; margin-bottom: 20px; }
+.detalle { max-width: 800px; overflow: hidden; }
+.detalle img { display: block; width: 100%; max-height: 400px; object-fit: cover; }
+.detalle-contenido { padding: 24px; }
+.detalle-contenido h1 { margin: 12px 0; }
+.detalle-contenido p { margin: 12px 0; line-height: 1.5; }
 
 :focus-visible { outline: 3px solid #075a9e; outline-offset: 2px; }
