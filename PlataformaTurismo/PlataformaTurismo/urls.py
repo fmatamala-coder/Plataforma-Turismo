@@ -18,7 +18,7 @@ Including another URLconf
 from django.contrib import admin
 from django.contrib.auth import views as auth_views
 from django.urls import path
-from core import views
+from core import views, api_views
 
 urlpatterns = [
     path("admin/", admin.site.urls),
@@ -29,4 +29,8 @@ urlpatterns = [
     path("reservas/<int:reserva_id>/cancelar/", views.cancelar_reserva, name="cancelar_reserva"),
     path("accounts/login/", auth_views.LoginView.as_view(template_name="core/login.html", next_page="home"), name="login"),
     path("accounts/logout/", auth_views.LogoutView.as_view(next_page="home"), name="logout"),
+
+    # API REST pública de solo lectura
+    path("api/experiencias/", api_views.ExperienciaListAPIView.as_view(), name="api_experiencias_list"),
+    path("api/experiencias/<int:pk>/", api_views.ExperienciaDetailAPIView.as_view(), name="api_experiencias_detail"),
 ]
