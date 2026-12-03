@@ -1,3 +1,4 @@
+from datetime import timedelta
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q
 from django.db import transaction
@@ -7,6 +8,7 @@ from django.utils.dateparse import parse_date
 from django.views.decorators.http import require_POST
 
 from .models import Categoria, Experiencia, Reserva
+from .services.clima import obtener_clima
 
 
 def home(request):
@@ -14,6 +16,11 @@ def home(request):
     categoria = request.GET.get("categoria", "").strip()
     ubicacion = request.GET.get("ubicacion", "").strip()
     fecha = request.GET.get("fecha", "").strip()
+    solo_proximas = request.GET.get("proximas") == "1"
+
+    ahora = timezone.now()
+    hoy = timezone.localdate()
+    limite_14_dias = hoy + timedelta(days=14)
 
     experiencias = Experiencia.objects.filter(publicada=True).prefetch_related(
         "categorias"
@@ -23,7 +30,7 @@ def home(request):
         experiencias = experiencias.filter(
             Q(nombre__icontains=busqueda)
             | Q(descripcion__icontains=busqueda)
-            | Q(ubicacion__icontains=busqueda)
+            | Q(ubicacion__icontains=ubicacion)
         )
     if categoria:
         experiencias = experiencias.filter(categorias__nombre=categoria)
@@ -32,18 +39,41 @@ def home(request):
     if fecha:
         dia = parse_date(fecha)
         experiencias = experiencias.filter(fecha__date=dia) if dia else experiencias.none()
+    if solo_proximas:
+        experiencias = experiencias.filter(
+            fecha__gte=ahora,
+            fecha__date__lte=limite_14_dias,
+        )
+
+    # Adjuntar pronóstico del clima solo a las experiencias dentro de los próximos 14 días
+    lista_experiencias = list(experiencias)
+    for exp in lista_experiencias:
+        exp.clima = obtener_clima(exp.latitud, exp.longitud, timezone.localdate(exp.fecha))
+
+    # Sección destacada para la página principal (próximos 14 días)
+    proximas_destacadas = list(
+        Experiencia.objects.filter(
+            publicada=True,
+            fecha__gte=ahora,
+            fecha__date__lte=limite_14_dias,
+        ).prefetch_related("categorias")[:4]
+    )
+    for exp in proximas_destacadas:
+        exp.clima = obtener_clima(exp.latitud, exp.longitud, timezone.localdate(exp.fecha))
 
     return render(
         request,
         "core/home.html",
         {
-            "experiencias": experiencias,
+            "experiencias": lista_experiencias,
+            "proximas_destacadas": proximas_destacadas,
             "categorias": Categoria.objects.all(),
-            "ahora": timezone.now(),
+            "ahora": ahora,
             "busqueda": busqueda,
             "categoria_elegida": categoria,
             "ubicacion_elegida": ubicacion,
             "fecha_elegida": fecha,
+            "solo_proximas": solo_proximas,
         },
     )
 
@@ -59,6 +89,13 @@ def detalle_experiencia(request, experiencia_id):
 
 
 def mostrar_detalle(request, experiencia, proxima, error=None):
+    # También obtenemos el clima en la vista de detalle
+    clima = obtener_clima(
+        experiencia.latitud,
+        experiencia.longitud,
+        timezone.localdate(experiencia.fecha),
+    )
+
     return render(
         request,
         "core/detalle_experiencia.html",
@@ -67,6 +104,7 @@ def mostrar_detalle(request, experiencia, proxima, error=None):
             "proxima": proxima,
             "cupos_disponibles": experiencia.cupos_disponibles if proxima else 0,
             "error_reserva": error,
+            "clima": clima,
         },
         status=400 if error else 200,
     )

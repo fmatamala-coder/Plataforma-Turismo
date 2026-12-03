@@ -29,6 +29,12 @@
                 </p>
                 <p><strong>Ubicación:</strong> {{ experiencia.ubicacion }}</p>
                 <p><strong>Fecha:</strong> {{ experiencia.fecha|date:"d/m/Y H:i" }}</p>
+                {% if clima %}
+                    <p class="pronostico-clima">
+                        <strong>Pronóstico meteorológico:</strong> {{ clima.condicion }} |
+                        Mín: {{ clima.min }}°C / Máx: {{ clima.max }}°C
+                    </p>
+                {% endif %}
                 <p><strong>Duración:</strong> {{ experiencia.duracion_minutos }} minutos</p>
                 <p><strong>Precio por persona: $</strong>{{ experiencia.precio_persona }}</p>
                 <p><strong>Cupos disponibles:</strong> {{ cupos_disponibles }}</p>

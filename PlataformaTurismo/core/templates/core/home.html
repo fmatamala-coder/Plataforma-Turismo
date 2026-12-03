@@ -42,6 +42,33 @@
             </div>
         </form>
 
+        {% if proximas_destacadas and not solo_proximas and not busqueda and not categoria_elegida and not ubicacion_elegida and not fecha_elegida %}
+            <section class="proximas-14-dias">
+                <h2>Experiencias en los próximos 14 días</h2>
+                <div class="catalogo">
+                    {% for experiencia in proximas_destacadas %}
+                        <article class="tarjeta">
+                            <a href="{% url 'detalle_experiencia' experiencia.id %}"><img src="{{ experiencia.imagen }}" alt="Imagen de {{ experiencia.nombre }}"/></a>
+                            <div class="tarjeta-contenido">
+                                <span class="etiqueta proxima">Próxima</span>
+                                <h3><a href="{% url 'detalle_experiencia' experiencia.id %}">{{ experiencia.nombre }}</a></h3>
+                                <p><strong>Ubicación:</strong> {{ experiencia.ubicacion }}</p>
+                                <p><strong>Fecha:</strong> {{ experiencia.fecha|date:"d/m/Y H:i" }}</p>
+                                {% if experiencia.clima %}
+                                    <p class="pronostico-clima">
+                                        <strong>Pronóstico:</strong> {{ experiencia.clima.condicion }} |
+                                        Mín: {{ experiencia.clima.min }}°C / Máx: {{ experiencia.clima.max }}°C
+                                    </p>
+                                {% endif %}
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            </section>
+            <hr>
+        {% endif %}
+
+        <h2>Catálogo general</h2>
         {% if experiencias %}
             <div class="catalogo">
                 {% for experiencia in experiencias %}
