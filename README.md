@@ -5,7 +5,8 @@ Aplicación web desarrollada en **Django** para la gestión, publicación y rese
 
 **Realizado por Rhonny Duarte y Francisca Matamala**
 
-Estudiantes de Ingeniería en Informática
+Cursando Taller de Lenguaje de Programación
+Estudiantes de Ingeniería en Informática UTFSM
 
 ---
 
@@ -20,46 +21,39 @@ Estudiantes de Ingeniería en Informática
 
 ## 1. Instalación y Configuración
 
-1. **Clonar o descargar el repositorio** y ubicarse en la carpeta raíz del proyecto, luego ingresar a la carpeta **`turismo`** (donde se encuentra `manage.py`):
+1. **Clonar o descargar el repositorio** y abrir la carpeta raíz del proyecto (donde se encuentran `manage.py` y la carpeta del entorno virtual **`turismo`**):
    ```bash
-   cd nombre-del-repositorio/turismo
+   cd nombre-del-repositorio
    ```
 
-2. **Crear y activar un entorno virtual:**
-   * **En Windows (PowerShell / CMD):**
-     ```bash
-     python -m venv [nombre_entorno]
-     [nombre_entorno]\Scripts\activate
-     ```
-     *(Reemplaza `[nombre_entorno]` por el nombre de tu entorno virtual, por ejemplo `venv`).*
-
-   * **En Linux / macOS:**
-     ```bash
-     python3 -m venv [nombre_entorno]
-     source [nombre_entorno]/bin/activate
-     ```
-
-3. **Configurar el intérprete en Visual Studio Code (si usas VS Code):**
+2. **Configurar el entorno virtual en Visual Studio Code:**
    * Abre la paleta de comandos (**Command Palette**: `Ctrl + Shift + P`).
    * Busca y selecciona: **`Python: Select Interpreter`**.
    * Haz clic en **`Enter interpreter path...`** -> **`Find...`**.
-   * Entra a la carpeta de tu entorno virtual (`[nombre_entorno]`), abre la carpeta **`Scripts`** y selecciona el archivo **`python.exe`**.
+   * Entra a la carpeta **`turismo`**, abre la carpeta **`Scripts`** y selecciona el archivo **`python.exe`**.
+
+3. **Activar el entorno virtual desde la terminal:**
+   * **En Windows (PowerShell / CMD):**
+     ```bash
+     turismo\Scripts\activate
+     ```
+   *(Si aún no existe la carpeta del entorno virtual en el repositorio, puedes crearla antes con `python -m venv turismo` y luego activarla).*
 
 4. **Instalar las dependencias:**
-   Con el entorno virtual activado, ejecuta:
+   Con el entorno virtual **`(turismo)`** activado, ejecuta:
    ```bash
-   pip install django requests djangorestframework
    pip install -r requirements.txt
    ```
+   *(O instalar manualmente con `pip install django requests djangorestframework`).*
 
 5. **Aplicar las migraciones de la base de datos:**
    ```bash
-   python manage.py migrate
+   py manage.py migrate
    ```
 
 6. **Crear un superusuario (Administrador):**
    ```bash
-   python manage.py createsuperuser
+   py manage.py createsuperuser
    ```
    Sigue las instrucciones en pantalla para definir nombre de usuario, correo y contraseña.
 
@@ -67,9 +61,9 @@ Estudiantes de Ingeniería en Informática
 
 ## 2. Ejecución del Proyecto
 
-1. **Asegúrate de estar dentro de la carpeta `turismo` con el entorno virtual activado e inicia el servidor:**
+1. **Con el entorno virtual `turismo` activado, iniciar el servidor de desarrollo:**
    ```bash
-   python manage.py runserver
+   py manage.py runserver
    ```
 
 2. **Acceder a las distintas secciones en el navegador:**
