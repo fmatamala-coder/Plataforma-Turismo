@@ -1,0 +1,4 @@
+turismo/
+__pycache__/
+*.pyc
+.vscode/
