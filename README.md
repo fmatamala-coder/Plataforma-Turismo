@@ -6,6 +6,7 @@ Aplicación web desarrollada en **Django** para la gestión, publicación y rese
 **Realizado por Rhonny Duarte y Francisca Matamala**
 
 Estudiantes de Ingeniería en Informática
+
 ---
 
 ## Requisitos Previos
