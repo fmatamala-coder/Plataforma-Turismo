@@ -1,0 +1,10 @@
+{% extends 'admin/base.html' %}
+
+{% block title %}{{ title }} | {{ site_title|default:_('Django site admin') }}{% endblock %}
+{% load static %}
+{% block branding %}
+    <a href="{% url 'admin:index' %}">
+        <img src="{% static 'core/img/LogoNo.png' %}" height="120px">
+    </a>
+{% endblock %}
+{% block nav-global %}{% endblock %}

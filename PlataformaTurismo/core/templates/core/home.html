@@ -1,3 +1,4 @@
+{% extends 'core/base.html' %}
 {% load static %}
 <!DOCTYPE html>
 <html lang="es">
@@ -8,25 +9,7 @@
     <link rel="stylesheet" href="{% static 'core/css/estilos.css' %}">
 </head>
 <body>
-    <header class="encabezado">
-        <div class="contenedor encabezado-contenido">
-            <a href="{% url 'home' %}">Turismo</a>
-            <nav class="cuenta" aria-label="Cuenta">
-                {% if user.is_authenticated %}
-                    <span>Hola, {{ user.username }}</span>
-                    <a href="{% url 'mis_reservas' %}">Mis reservas</a>
-                    {% if user.is_staff %}<a href="{% url 'admin:index' %}">Administración</a>{% endif %}
-                    <form method="post" action="{% url 'logout' %}">
-                        {% csrf_token %}
-                        <button type="submit">Cerrar sesión</button>
-                    </form>
-                {% else %}
-                    <a href="{% url 'login' %}">Iniciar sesión</a>
-                {% endif %}
-            </nav>
-        </div>
-    </header>
-
+    {% block content %}
     <main class="contenedor">
         <h1>Experiencias turísticas</h1>
         <p>Explora las actividades disponibles.</p>
@@ -63,7 +46,7 @@
             <div class="catalogo">
                 {% for experiencia in experiencias %}
                     <article class="tarjeta">
-                        <img src="{{ experiencia.imagen }}" alt="Imagen de {{ experiencia.nombre }}">
+                        <a href="{% url 'detalle_experiencia' experiencia.id %}"><img  src="{{ experiencia.imagen }}" alt="Imagen de {{ experiencia.nombre }}"/></a>
                         <div class="tarjeta-contenido">
                             {% if experiencia.fecha >= ahora %}
                                 <span class="etiqueta proxima">Próxima</span>
@@ -83,7 +66,6 @@
                             {% if experiencia.fecha >= ahora %}
                                 <p><strong>Cupos disponibles:</strong> {{ experiencia.cupos_disponibles }}</p>
                             {% endif %}
-                            <a href="{% url 'detalle_experiencia' experiencia.id %}">Ver detalle</a>
                         </div>
                     </article>
                 {% endfor %}
@@ -92,5 +74,6 @@
             <p class="sin-resultados">No hay experiencias publicadas con esos filtros.</p>
         {% endif %}
     </main>
+    {% endblock %}
 </body>
 </html>

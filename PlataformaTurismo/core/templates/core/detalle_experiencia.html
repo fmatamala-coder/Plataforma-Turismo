@@ -1,3 +1,4 @@
+{% extends 'core/base.html' %}
 {% load static %}
 <!DOCTYPE html>
 <html lang="es">
@@ -8,25 +9,7 @@
     <link rel="stylesheet" href="{% static 'core/css/estilos.css' %}">
 </head>
 <body>
-    <header class="encabezado">
-        <div class="contenedor encabezado-contenido">
-            <a href="{% url 'home' %}">Turismo</a>
-            <nav class="cuenta" aria-label="Cuenta">
-                {% if user.is_authenticated %}
-                    <span>Hola, {{ user.username }}</span>
-                    <a href="{% url 'mis_reservas' %}">Mis reservas</a>
-                    {% if user.is_staff %}<a href="{% url 'admin:index' %}">Administración</a>{% endif %}
-                    <form method="post" action="{% url 'logout' %}">
-                        {% csrf_token %}
-                        <button type="submit">Cerrar sesión</button>
-                    </form>
-                {% else %}
-                    <a href="{% url 'login' %}">Iniciar sesión</a>
-                {% endif %}
-            </nav>
-        </div>
-    </header>
-
+    {% block content %}
     <main class="contenedor">
         <a class="volver" href="{% url 'home' %}">← Volver al catálogo</a>
         <article class="detalle">
@@ -69,5 +52,6 @@
             </div>
         </article>
     </main>
+    {% endblock %}
 </body>
 </html>

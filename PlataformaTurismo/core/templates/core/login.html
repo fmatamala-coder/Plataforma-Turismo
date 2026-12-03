@@ -1,3 +1,4 @@
+{% extends 'core/base.html' %}
 {% load static %}
 <!DOCTYPE html>
 <html lang="es">
@@ -8,12 +9,9 @@
     <link rel="stylesheet" href="{% static 'core/css/estilos.css' %}">
 </head>
 <body>
-    <header class="encabezado">
-        <div class="contenedor encabezado-contenido">
-            <a href="{% url 'home' %}">Turismo</a>
-        </div>
-    </header>
-
+    {% block nav_cuenta %}{% endblock %}
+    
+    {% block content %}
     <main class="contenedor">
         <div class="acceso">
             <h1>Iniciar sesión</h1>
@@ -31,5 +29,6 @@
             </form>
         </div>
     </main>
+    {% endblock %}
 </body>
 </html>
